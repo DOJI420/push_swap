@@ -36,19 +36,6 @@ int	parsing_args(int argc, char **argv, stack *a)
 	return (0);
 }
 
-char	*push_into_stack(stack *s, int value)
-{
-    t_node  *new_node;
-
-    new_node = malloc(sizeof(t_node));
-    if (!new_node)
-        return (NULL);
-    new_node->value = value;
-    new_node->next = s->top; // Point new node to the current top
-    s->top = new_node;       // Update top to be the new node
-	return (NULL);
-}
-
 void	free_stack(stack *s)
 {
 	t_node	*temp;
