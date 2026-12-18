@@ -6,7 +6,7 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:55:39 by nmoujahi          #+#    #+#             */
-/*   Updated: 2026/12/16 08:58:44 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/18 12:17:09 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,16 +22,6 @@ void	free_split(char **split)
     while (split[i])
         free(split[i++]);
     free(split);
-}
-
-void	exit_error(t_list **a, char **split)
-{
-    if (split)
-        free_split(split);
-    if (a)
-        ft_lstclear(a, free);
-    ft_putendl_fd("Error", 2);
-    exit(1);
 }
 
 bool	is_valid_nbr(char *str, long *res)
@@ -70,4 +60,14 @@ bool	has_duplicate(t_list *a, int num)
         a = a->next;
     }
     return (false);
+}
+
+void	exit_error(t_list **a, char **split)
+{
+    if (split)
+        free_split(split);
+    if (a)
+        ft_lstclear(a, free);
+    ft_putendl_fd("Error", 2);
+    exit(1);
 }

@@ -14,10 +14,13 @@ SRC = srcs/algorithm/sort_utils.c \
 		srcs/operations/swap.c \
 		srcs/parsing/check_errors.c \
 		srcs/parsing/parse_args.c \
+		srcs/parsing/flag_parse.c\
 		srcs/utils/stack_utils.c \
 		srcs/algorithm/simple_sort.c \
 		srcs/algorithm/complex_sort.c\
 		srcs/algorithm/medium_sort.c\
+		srcs/algorithm/adaptive_sort.c\
+		srcs/benchmark/bench.c\
 		srcs/main.c
 
 OBJ = $(SRC:.c=.o)

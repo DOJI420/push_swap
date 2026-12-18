@@ -6,7 +6,7 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:58:51 by nmoujahi          #+#    #+#             */
-/*   Updated: 2026/12/17 15:23:13 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/18 14:06:48 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,22 @@
 # define MEDIUM 2
 # define COMPLEX 3
 # define ADAPTIVE 4
+# define BENCH 5
+
+typedef struct{
+	int	ra;
+	int	rb;
+	int	rr;
+	int	pa;
+	int pb;
+	int	sa;
+	int	sb;
+	int	ss;
+	int	rra;
+	int	rrb;
+	int	rrr;
+	int	total_ops;
+}t_bench;
 
 // parsing------------------------------------------
 void		exit_error(t_list **a, char **split);
@@ -49,18 +65,21 @@ double		compute_disorder(t_list *stack);
 
 // sort_utils--------------------------------------------
 int			get_pos(t_list *stack, t_list *target);
-void		merge_halves(t_list **nodes, t_list **buffer, int start, int end);
-void		merge_sort(t_list **nodes, t_list **buffer, int start, int end);
 int			VAL(t_list *node);
 int			assign_ranks(t_list	*stack);
+void		sorting_flags(t_list **a, t_list **b, int strategy);
+int			pick_strategy(char **argv, int *start, int *bench);
 
 // sort_functions----------------------------------
 void		complex_sort(t_list **a, t_list **b);
 void		simple_sort(t_list **a, t_list **b);
 void		medium_sort(t_list **a, t_list **b);
+void		adaptive_sort(t_list **a, t_list **b, float disorder);
 void		sort_three(t_list **a);
 
 // for debugging
 void		printf_stack(t_list *a, t_list *b);
+
+void	print_bench(int start);
 
 #endif

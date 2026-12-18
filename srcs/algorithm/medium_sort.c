@@ -6,13 +6,13 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 09:57:44 by yibn-yah          #+#    #+#             */
-/*   Updated: 2026/12/17 18:34:07 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/18 09:46:09 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	ft_sqrt(int n)
+static int	sqrt_calc(int n)
 {
 	int	i;
 
@@ -24,12 +24,12 @@ static int	ft_sqrt(int n)
 
 static void	push_chunks(t_list **a, t_list **b, int size)
 {
-	int	chunk;
+	int	chunks;
 	int	limit;
 	int	pushed;
 
-	chunk = ft_sqrt(size);
-	limit = chunk;
+	chunks = sqrt_calc(size);
+	limit = chunks;
 	pushed = 0;
 	while (*a)
 	{
@@ -38,7 +38,7 @@ static void	push_chunks(t_list **a, t_list **b, int size)
 			pb(a, b);
 			pushed++;
 			if (pushed == limit)
-				limit += chunk;
+				limit = limit + chunks;
 		}
 		else
 			ra(a);

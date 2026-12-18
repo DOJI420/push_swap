@@ -6,14 +6,14 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 14:22:32 by nmoujahi          #+#    #+#             */
-/*   Updated: 2026/12/17 18:35:26 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/18 14:07:58 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdio.h>
 
-void printf_stack(t_list *a, t_list *b)
+void printf_stack(t_list *a, t_list *b) // <===== for debugg
 {
     while (a || b)
     {
@@ -36,50 +36,37 @@ void printf_stack(t_list *a, t_list *b)
     ft_printf("a\tb\n");
 }
 
-
 int	main(int argc, char **argv)
 {
 	t_list	*a;
 	t_list	*b;
-	int		disorder;
+	t_bench	bench;
 	int		strategy;
 	int		start;
+	int		bench;
 
-	if (argc < 2 || (argc == 2 && argv[1][0] == '\0'))
-		return (0);
 	a = NULL;
 	b = NULL;
 	start = 1;
-	strategy = SIMPLE;
-	if (argv[1][0] == '-' && argv[1][1] == '-')
-	{
-		strategy = get_strategy(argv[1]);
-		if (strategy == 0)
-		{
-			ft_putstr_fd("Error\n", 2);
-			return (1);
-		}
-		if (argv[2] == NULL)
-		{
-			ft_putstr_fd("Error\n", 2);
-			return (1);
-		}
-		start++;
-	}
-	if (start >= argc)
+	bench = 0;
+	strategy = ADAPTIVE;
+	ft_bzero(&bench, sizeof(t_bench));
+	
+	if (argc < 2 || (argc == 2 && argv[1][0] == '\0'))
 		return (0);
-	parse_args(argc - start, argv + start, &a);
-	disorder = compute_disorder(a);
-	if (disorder != 0)
+	
+	strategy = pick_strategy(argv, &start, &bench);
+	
+	if (start >= argc)
 	{
-		if (strategy == SIMPLE)
-			simple_sort(&a, &b);
-		else if (strategy == COMPLEX)
-			complex_sort(&a, &b);
-		else if (strategy == MEDIUM)
-			medium_sort(&a, &b);
+		ft_putstr_fd("Error\n", 2);
+		return (1);
 	}
-	//printf_stack(a, b);
+	parse_args(argc - start, argv + start, &a);
+	sorting_flags(&a, &b, strategy);
+	
+	// if (bench == 1)
+	// 	print_bench(start);
 	ft_lstclear(&a, free);
 	ft_lstclear(&b, free);
 	return (0);

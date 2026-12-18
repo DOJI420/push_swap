@@ -6,11 +6,16 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:24:42 by nmoujahi          #+#    #+#             */
-/*   Updated: 2026/12/17 13:38:10 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:05:03 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	VAL(t_list *node)
+{
+	return (*(int *)node->content);
+}
 
 bool	is_sorted(t_list *stack)
 {
@@ -53,36 +58,4 @@ t_list	*find_max(t_list *stack)
         stack = stack->next;
     }
     return (max);
-}
-
-double	compute_disorder(t_list *stack)
-{
-    t_list *curr;
-    t_list *comp;
-    double mistakes;
-    double total_pairs;
-
-    if (!stack || !stack->next)
-        return (0.0);
-    mistakes = 0;
-    total_pairs = 0;
-    curr = stack;
-    while (curr->next)
-    {
-        comp = curr->next;
-        while (comp)
-        {
-            if (VAL(curr) > VAL(comp))
-                mistakes++;
-            total_pairs++;
-            comp = comp->next;
-        }
-        curr= curr->next;
-    }
-    return ((mistakes * 10000) / total_pairs);
-}
-
-int	VAL(t_list *node)
-{
-	return (*(int *)node->content);
 }

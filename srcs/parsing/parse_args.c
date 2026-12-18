@@ -6,7 +6,7 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 14:31:58 by nmoujahi          #+#    #+#             */
-/*   Updated: 2026/12/17 13:36:47 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/18 11:52:29 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,17 +54,4 @@ void	parse_args(int argc, char **argv, t_list **a)
         free(split);
 		i++;
     }
-}
-
-int	get_strategy(char *arg)
-{
-	if (ft_strncmp(arg, "--simple", 9) == 0)
-		return (SIMPLE);
-	if (ft_strncmp(arg, "--medium", 9) == 0)
-		return (MEDIUM);
-	if (ft_strncmp(arg, "--complex", 9) == 0)
-		return (COMPLEX);
-	if (ft_strncmp(arg, "--adaptive", 11) == 0)
-		return (ADAPTIVE);
-	return (0);
 }

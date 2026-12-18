@@ -6,7 +6,7 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:16:30 by nmoujahi          #+#    #+#             */
-/*   Updated: 2026/12/17 11:16:04 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:51:08 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	get_pos(t_list *stack, t_list *target)
     return (-1);
 }
 
-void	merge_halves(t_list **nodes, t_list **buffer, int start, int end)
+static void	merge_halves(t_list **nodes, t_list **buffer, int start, int end)
 {
 	int	left;
 	int right;
@@ -54,7 +54,7 @@ void	merge_halves(t_list **nodes, t_list **buffer, int start, int end)
 	}
 }
 
-void	merge_sort(t_list **nodes, t_list **buffer, int start, int end)
+static void	merge_sort(t_list **nodes, t_list **buffer, int start, int end)
 {
 	int	middle;
 
