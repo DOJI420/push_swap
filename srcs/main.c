@@ -6,34 +6,19 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 14:22:32 by nmoujahi          #+#    #+#             */
-/*   Updated: 2026/12/18 14:07:58 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:56:25 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
-void printf_stack(t_list *a, t_list *b) // <===== for debugg
+static void	check_start(int start, int argc)
 {
-    while (a || b)
-    {
-        if (a)
-        {
-            ft_printf("%d\t", VAL(a));
-            a = a->next;
-        }
-        else
-            ft_printf("\t");
-        if (b)
-        {
-            ft_printf("%d\n", VAL(b));
-            b = b->next;
-        }
-        else
-            ft_printf("\n");
-    }
-    ft_printf("_\t_\n");
-    ft_printf("a\tb\n");
+	if (start >= argc)
+	{
+		ft_putstr_fd("Error\n", 2);
+		exit(1);
+	}
 }
 
 int	main(int argc, char **argv)
@@ -41,32 +26,22 @@ int	main(int argc, char **argv)
 	t_list	*a;
 	t_list	*b;
 	t_bench	bench;
-	int		strategy;
-	int		start;
-	int		bench;
+	t_var	var;
 
 	a = NULL;
 	b = NULL;
-	start = 1;
-	bench = 0;
-	strategy = ADAPTIVE;
+	var.start = 1;
+	var.benchmark = 0;
 	ft_bzero(&bench, sizeof(t_bench));
-	
 	if (argc < 2 || (argc == 2 && argv[1][0] == '\0'))
 		return (0);
-	
-	strategy = pick_strategy(argv, &start, &bench);
-	
-	if (start >= argc)
-	{
-		ft_putstr_fd("Error\n", 2);
-		return (1);
-	}
-	parse_args(argc - start, argv + start, &a);
-	sorting_flags(&a, &b, strategy);
-	
-	// if (bench == 1)
-	// 	print_bench(start);
+	var.strategy = pick_strategy(argv, &var.start, &var.benchmark);
+	check_start(var.start, argc);
+	parse_args(argc - var.start, argv + var.start, &a);
+	var.disorder = compute_disorder(a);
+	flag_sort(&a, &b, var.strategy, &bench);
+	if (var.benchmark == 1)
+		print_bench(&bench, var.strategy, var.disorder);
 	ft_lstclear(&a, free);
 	ft_lstclear(&b, free);
 	return (0);

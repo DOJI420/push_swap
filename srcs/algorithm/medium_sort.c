@@ -6,7 +6,7 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 09:57:44 by yibn-yah          #+#    #+#             */
-/*   Updated: 2026/12/18 09:46:09 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:06:48 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static int	sqrt_calc(int n)
 	return (i - 1);
 }
 
-static void	push_chunks(t_list **a, t_list **b, int size)
+static void	push_chunks(t_list **a, t_list **b, int size, t_bench *bench)
 {
 	int	chunks;
 	int	limit;
@@ -35,17 +35,17 @@ static void	push_chunks(t_list **a, t_list **b, int size)
 	{
 		if ((*a)->rank < limit)
 		{
-			pb(a, b);
+			pb(a, b, bench);
 			pushed++;
 			if (pushed == limit)
 				limit = limit + chunks;
 		}
 		else
-			ra(a);
+			ra(a, bench);
 	}
 }
 
-static void	pull_back(t_list **a, t_list **b, int size)
+static void	pull_back(t_list **a, t_list **b, int size, t_bench *bench)
 {
 	t_list	*tmp;
 	int		pos;
@@ -61,16 +61,16 @@ static void	pull_back(t_list **a, t_list **b, int size)
 		}
 		if (pos <= size / 2)
 			while ((*b)->rank != size - 1)
-				rb(b);
+				rb(b, bench);
 		else
 			while ((*b)->rank != size - 1)
-				rrb(b);
-		pa(a, b);
+				rrb(b, bench);
+		pa(a, b, bench);
 		size--;
 	}
 }
 
-void	medium_sort(t_list **a, t_list **b)
+void	medium_sort(t_list **a, t_list **b, t_bench *bench)
 {
 	int	size;
 
@@ -78,7 +78,6 @@ void	medium_sort(t_list **a, t_list **b)
 	if (size < 2)
 		return ;
 	assign_ranks(*a);
-	push_chunks(a, b, size);
-	pull_back(a, b, size);
+	push_chunks(a, b, size, bench);
+	pull_back(a, b, size, bench);
 }
-

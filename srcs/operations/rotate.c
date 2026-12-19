@@ -6,24 +6,24 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:18:45 by nmoujahi          #+#    #+#             */
-/*   Updated: 2026/12/18 14:22:19 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:12:48 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void rotate(t_list **stack)
+static void	rotate(t_list **stack)
 {
-    t_list *first;
-    t_list *last;
+	t_list	*first;
+	t_list	*last;
 
-    if (!stack || !*stack || !(*stack)->next)
-        return ;
-    first = *stack;
-    last = ft_lstlast(*stack);
-    *stack = first->next;
-    last->next = first;
-    first->next = NULL;
+	if (!stack || !*stack || !(*stack)->next)
+		return ;
+	first = *stack;
+	last = ft_lstlast(*stack);
+	*stack = first->next;
+	last->next = first;
+	first->next = NULL;
 }
 
 void	ra(t_list **a, t_bench *bench)
@@ -54,9 +54,9 @@ void	rb(t_list **b, t_bench *bench)
 
 void	rr(t_list **a, t_list **b, t_bench *bench)
 {
-    rotate(a);
-    rotate(b);
-    ft_printf("rr\n");
+	rotate(a);
+	rotate(b);
+	ft_printf("rr\n");
 	if (bench != NULL)
 	{
 		bench->rr++;

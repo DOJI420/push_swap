@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   sort_complex.c                                     :+:      :+:    :+:   */
+/*   complex_sort.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:21:12 by yibn-yah          #+#    #+#             */
-/*   Updated: 2026/12/17 12:23:02 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/19 13:28:13 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static int	get_bit_count(t_list *stack)
 	return (bit_count);
 }
 
-static void	radix_pass(t_list **a, t_list **b, int divisor)
+static void	radix_pass(t_list **a, t_list **b, int divisor, t_bench *bench)
 {
 	int	i;
 	int	size;
@@ -45,16 +45,16 @@ static void	radix_pass(t_list **a, t_list **b, int divisor)
 	while (i < size)
 	{
 		if (((*a)->rank / divisor) % 2 == 0)
-			pb(a, b);
+			pb(a, b, bench);
 		else
-			ra(a);
+			ra(a, bench);
 		i++;
 	}
 	while (*b)
-		pa(a, b);
+		pa(a, b, bench);
 }
 
-void	complex_sort(t_list **a, t_list **b)
+void	complex_sort(t_list **a, t_list **b, t_bench *bench)
 {
 	int	bit_count;
 	int	bit;
@@ -66,7 +66,7 @@ void	complex_sort(t_list **a, t_list **b)
 	bit = 0;
 	while (bit < bit_count)
 	{
-		radix_pass(a, b, divisor);
+		radix_pass(a, b, divisor, bench);
 		divisor = divisor * 2;
 		bit++;
 	}

@@ -6,7 +6,7 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:52:21 by yibn-yah          #+#    #+#             */
-/*   Updated: 2026/12/18 13:40:57 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:15:25 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	get_strategy(char *arg)
 	return (0);
 }
 
-void	sorting_flags(t_list **a, t_list **b, int strategy)
+void	flag_sort(t_list **a, t_list **b, int strategy, t_bench *bench)
 {
 	float	disorder;
 
@@ -35,17 +35,17 @@ void	sorting_flags(t_list **a, t_list **b, int strategy)
 	if (disorder != 0.0)
 	{
 		if (strategy == SIMPLE)
-			simple_sort(a, b);
+			simple_sort(a, b, bench);
 		else if (strategy == COMPLEX)
-			complex_sort(a, b);
+			complex_sort(a, b, bench);
 		else if (strategy == MEDIUM)
-			medium_sort(a, b);
+			medium_sort(a, b, bench);
 		else if (strategy == ADAPTIVE)
-			adaptive_sort(a, b, disorder);
+			adaptive_sort(a, b, disorder, bench);
 	}
 }
 
-int	pick_strategy(char **argv, int *start, int *bench)
+int	pick_strategy(char **argv, int *start, int *benchmark)
 {
 	int	strategy;
 	int	option;
@@ -56,13 +56,13 @@ int	pick_strategy(char **argv, int *start, int *bench)
 	while (argv[i] && argv[i][0] == '-' && argv[i][1] == '-')
 	{
 		option = get_strategy(argv[i]);
-		if (strategy == 0)
+		if (option == 0)
 		{
 			ft_putstr_fd("Error\n", 2);
 			exit(1);
 		}
 		if (option == BENCH)
-			*bench = 1;
+			*benchmark = 1;
 		else
 			strategy = option;
 		i++;

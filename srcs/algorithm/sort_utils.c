@@ -6,7 +6,7 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:16:30 by nmoujahi          #+#    #+#             */
-/*   Updated: 2026/12/18 10:51:08 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:42:50 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,23 +14,23 @@
 
 int	get_pos(t_list *stack, t_list *target)
 {
-    int	pos;
+	int	pos;
 
-    pos = 0;
-    while (stack)
-    {
-        if (stack == target)
-            return (pos);
-        pos++;
-        stack = stack->next;
-    }
-    return (-1);
+	pos = 0;
+	while (stack)
+	{
+		if (stack == target)
+			return (pos);
+		pos++;
+		stack = stack->next;
+	}
+	return (-1);
 }
 
 static void	merge_halves(t_list **nodes, t_list **buffer, int start, int end)
 {
 	int	left;
-	int right;
+	int	right;
 	int	out;
 	int	middle;
 
@@ -41,7 +41,7 @@ static void	merge_halves(t_list **nodes, t_list **buffer, int start, int end)
 	while (left < middle || right < end)
 	{
 		if (right >= end
-			|| (left < middle && VAL(nodes[left]) < VAL(nodes[right])))
+			|| (left < middle && val(nodes[left]) < val(nodes[right])))
 			buffer[out++] = nodes[left++];
 		else
 			buffer[out++] = nodes[right++];
