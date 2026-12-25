@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   medium_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nmoujahi <nmoujahi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 09:57:44 by yibn-yah          #+#    #+#             */
-/*   Updated: 2026/12/25 12:43:24 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/25 15:48:17 by nmoujahi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,20 @@ static int	sqrt_calc(int n)
 	while (i * i <= n)
 		i++;
 	return (i - 1);
+}
+
+static int	find_max_rank(t_list *a)
+{
+	int	max;
+
+	max = a->rank;
+	while (a)
+	{
+		if (a->rank > max)
+			max = a->rank;
+		a = a->next;
+	}
+	return (max);
 }
 
 static void	push_chunks(t_list **a, t_list **b, int size, t_bench *bench)
@@ -42,6 +56,8 @@ static void	push_chunks(t_list **a, t_list **b, int size, t_bench *bench)
 		}
 		else
 			ra(a, bench);
+		if (ft_lstsize(*a) <= 3)
+			return ;
 	}
 }
 
@@ -49,21 +65,23 @@ static void	pull_back(t_list **a, t_list **b, int size, t_bench *bench)
 {
 	t_list	*tmp;
 	int		pos;
+	int		target;
 
 	while (size > 0)
 	{
+		target = find_max_rank(*b);
 		tmp = *b;
 		pos = 0;
-		while (tmp && tmp->rank != size - 1)
+		while (tmp && tmp->rank != target)
 		{
 			tmp = tmp->next;
 			pos++;
 		}
 		if (pos <= size / 2)
-			while ((*b)->rank != size - 1)
+			while ((*b)->rank != target)
 				rb(b, bench);
 		else
-			while ((*b)->rank != size - 1)
+			while ((*b)->rank != target)
 				rrb(b, bench);
 		pa(a, b, bench);
 		size--;
@@ -84,5 +102,7 @@ void	medium_sort(t_list **a, t_list **b, t_bench *bench)
 	}
 	assign_ranks(*a);
 	push_chunks(a, b, size, bench);
-	pull_back(a, b, size, bench);
+	if (ft_lstsize(*a) <= 3 && ft_lstsize(*a) > 0)
+		sort_three(a, bench);
+	pull_back(a, b, size - ft_lstsize(*a), bench);
 }
