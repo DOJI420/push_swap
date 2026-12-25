@@ -45,9 +45,9 @@ static void	push_chunks(t_list **a, t_list **b, int size, t_bench *bench)
 	chunks = sqrt_calc(size);
 	limit = chunks;
 	pushed = 0;
-	while (*a)
+	while (ft_lstsize(*a) > 3)
 	{
-		if ((*a)->rank < limit)
+		if ((*a)->rank < limit && (*a)->rank < size - 3)
 		{
 			pb(a, b, bench);
 			pushed++;
@@ -56,8 +56,6 @@ static void	push_chunks(t_list **a, t_list **b, int size, t_bench *bench)
 		}
 		else
 			ra(a, bench);
-		if (ft_lstsize(*a) <= 3)
-			return ;
 	}
 }
 
