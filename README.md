@@ -316,15 +316,13 @@ The checker uses its own silent versions of the operations (`*_bonus.c`), so exe
 ### Error examples
 
 ```bash
-<<<<<<< HEAD
+
 ./checker 1 1   <=== Error
 ./checker 1 two 3   <=== Error
 printf "xx\n" | ./checker 2 1   <=== Error
-=======
 ./checker 1 1
 ./checker 1 two 3
 printf "xx\n" | ./checker 2 1
->>>>>>> 99b0bfc (Update push_swap)
 ```
 
 ## Bonus structure
