@@ -6,14 +6,14 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:58:51 by nmoujahi          #+#    #+#             */
-/*   Updated: 2026/12/25 12:44:06 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/26 15:08:23 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "libft.h"
+# include "../libft/libft.h"
 # include <stdbool.h>
 
 # define SIMPLE 1
@@ -50,7 +50,6 @@ void		exit_error(t_list **a, char **split);
 bool		is_valid_nbr(char *str, long *res);
 bool		has_duplicate(t_list *a, int num);
 void		parse_args(int ac, char **av, t_list **a);
-int			get_strategy(char *arg);
 
 void		sa(t_list **a, t_bench *bench);
 void		sb(t_list **b, t_bench *bench);

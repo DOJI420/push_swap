@@ -174,18 +174,21 @@ During restoration, finding each maximum requires at most approximately \(\sqrt 
 ## Complex — O(n log n): LSD Radix Sort
 
 1. **Assign ranks:** Convert the values into ranks forming a permutation of `0` to `n-1`.
-2. **Process bits:** Starting from the least significant bit, process each bit position:
+2. Small inputs (n ≤ 5): push the smallest ranks to `b` (rotate `a` with `ra` until the
+   next wanted rank is on top, then `pb`) until 3 elements remain, sort those with
+   `sort_three`, then push everything back with `pa`. At most 13 moves for 5 elements.
+3. **Process bits:** Starting from the least significant bit, process each bit position:
    - Push elements whose current bit is `0` to `b` (`pb`).
    - Rotate elements whose current bit is `1` in `a` (`ra`).
    - Empty b by inspecting the next bit: push elements whose next bit is 1 back to a (pa), and rotate elements whose next bit is 0 in b (rb) so they stay in b for the next pass (on the final bit, push all remaining elements to a).
 
-**Complexity:** Since ranks range from `0` to `n-1`, the number of bits needed is approximately \(\lceil\log_2 n\rceil\). Each pass processes all \(n\) elements and uses at most \(2n\) operations: one push or rotation per element, followed by pushing the elements back.
+**Complexity:** Since ranks range from `0` to `n-1`, the number of bits needed is approximately \(\lceil\log_2 n\rceil\). Each pass processes all \(n\) elements and uses at most \(2n\) operations: one push or rotation per element, followed by pushing the elements back. The n ≤ 5 case is bounded by a constant, so it does not change the complexity.
 
 Therefore:
 
 **O(n × log n) = O(n log n)**
 
-**Justification:** Each pass sorts the stack according to one bit, while preserving the ordering established by the previous passes. Processing bits from least significant to most significant eventually sorts the complete rank values. Because the algorithm performs a fixed number of passes based on the input size, rather than repeatedly searching for individual minimums or maximums, its operation count grows logarithmically per element. This gives **O(n log n)** operations, regardless of the initial input order.
+**Justification:** Each pass sorts the stack according to one bit, while preserving the ordering established by the previous passes. Processing bits from least significant to most significant eventually sorts the complete rank values. The number of passes depends only on the number of bits, not on the initial order, so this gives O(n log n) operations for any input.
 
 **Extra space:** O(n) for the rank information. The auxiliary stack `b` reuses the existing nodes.
 
@@ -367,11 +370,7 @@ bonus/
 
 ## contributions
 
-<<<<<<< HEAD
 ->**YAHYA:** Implemented the benchmarking system, including operation counting, performance metrics, and benchmark output to evaluate sorting strategies. Developed and refined command-line option handling, allowing benchmark mode (`--bench`) to work independently of sorting strategy flags and in different argument orders. Worked on integrating the different sorting strategies, analyzing their operation complexity, and testing their correctness and performance. Also contributed to project documentation, explaining the algorithms, their complexity, and the design decisions behind the implementation, and coded the whole bonus part with the help oh his teammate.
-=======
-->**YAHYA:** Implemented the benchmarking system, including operation counting, performance metrics, and benchmark output to evaluate sorting strategies. Developed and refined command-line option handling, allowing benchmark mode (`--bench`) to work independently of sorting strategy flags and in different argument orders. Worked on integrating the different sorting strategies, analyzing their operation complexity, and testing their correctness and performance. Also contributed to project documentation, explaining the algorithms, their complexity, and the design decisions behind the implementation.
->>>>>>> 99b0bfc (Update push_swap)
 
 ->**NOUR EL HOUDA:** Designed and developed an optimized sorting program in C using two stacks implemented as linked lists (t_list). Initialized the repository, laid the groundwork for the project, and contributed to the Makefile (alongside my teammate, who finalized the file placement and build configuration). Implemented secure argument and flag parsing, built comprehensive error handling across the entire program, and developed all core stack manipulation instructions (swap, push, rotate, reverse rotate). Also designed a selection sort algorithm with shortest-path rotations for simple inputs, and debugged and optimized the operation complexity of the chunk-based medium sort algorithm  to ensure accurate, minimal-operation sorting on larger data sets.
 

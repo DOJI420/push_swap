@@ -6,20 +6,20 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 08:43:09 by yibn-yah          #+#    #+#             */
-/*   Updated: 2026/12/20 14:18:21 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/26 15:12:38 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
-char	*my_free(char *stash, char *buffer)
+static void	*my_free(char *stash, char *buffer)
 {
 	free(stash);
 	free(buffer);
 	return (NULL);
 }
 
-char	*read_the_file(int fd, char *stash)
+static char	*read_the_file(int fd, char *stash)
 {
 	char		*buffer;
 	ssize_t		bytes_read;
@@ -48,7 +48,7 @@ char	*read_the_file(int fd, char *stash)
 	return (stash);
 }
 
-char	*get_line(char *stash)
+static char	*get_line(char *stash)
 {
 	char	*line;
 	size_t	i;
@@ -62,7 +62,7 @@ char	*get_line(char *stash)
 	return (line);
 }
 
-char	*get_remained(char *stash, char **line)
+static char	*get_remained(char *stash, char **line)
 {
 	size_t	i;
 	char	*remain;

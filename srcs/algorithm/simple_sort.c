@@ -6,7 +6,7 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 15:06:21 by nmoujahi          #+#    #+#             */
-/*   Updated: 2026/12/24 08:52:57 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/26 15:06:02 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,27 +28,6 @@ static void	move_min_to_top(t_list **a, t_bench *bench)
 		else
 			rra(a, bench);
 	}
-}
-
-void	sort_three(t_list **a, t_bench *bench)
-{
-	t_list	*max_node;
-
-	if (ft_lstsize(*a) < 2)
-		return ;
-	if (ft_lstsize(*a) == 2)
-	{
-		if (val(*a) > val((*a)->next))
-			sa(a, bench);
-		return ;
-	}
-	max_node = find_max(*a);
-	if (*a == max_node)
-		ra(a, bench);
-	else if ((*a)->next == max_node)
-		rra(a, bench);
-	if (val(*a) > val((*a)->next))
-		sa(a, bench);
 }
 
 void	simple_sort(t_list **a, t_list **b, t_bench *bench)

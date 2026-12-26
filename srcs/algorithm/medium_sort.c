@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   medium_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nmoujahi <nmoujahi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 09:57:44 by yibn-yah          #+#    #+#             */
-/*   Updated: 2026/12/25 15:48:17 by nmoujahi         ###   ########.fr       */
+/*   Updated: 2026/12/26 14:06:52 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,11 +93,6 @@ void	medium_sort(t_list **a, t_list **b, t_bench *bench)
 	size = ft_lstsize(*a);
 	if (size < 2)
 		return ;
-	if (size <= 3)
-	{
-		sort_three(a, bench);
-		return ;
-	}
 	assign_ranks(*a);
 	push_chunks(a, b, size, bench);
 	if (ft_lstsize(*a) <= 3 && ft_lstsize(*a) > 0)

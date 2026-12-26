@@ -6,13 +6,13 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 11:52:21 by yibn-yah          #+#    #+#             */
-/*   Updated: 2026/12/19 17:15:25 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2026/12/26 15:08:18 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	get_strategy(char *arg)
+static int	get_strategy(char *arg)
 {
 	if (ft_strncmp(arg, "--simple", 9) == 0)
 		return (SIMPLE);
