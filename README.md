@@ -331,13 +331,14 @@ printf "sa\nrra\n" | ./checker 3 2 1
 
 ### How it works
 
-1. **Parse the arguments** into stack `a` (integers only, no duplicates, within the `int` range). With no arguments, the program exits silently.
-2. **Read `stdin` line by line** with `get_next_line`.
-3. **Validate and execute each line.** Each line must exactly match one of `sa sb ss pa pb ra rb rr rra rrb rrr`, followed by `\n`. Anything else (unknown name, wrong case, extra spaces, empty line) prints `Error` and frees everything.
-4. **Check the final state:** `OK` if `b` is empty and `a` is sorted in ascending order from the top, `KO` otherwise.
-5. **Free** both stacks before exiting.
+1. **Parse the arguments** into stack `a`, validating integer values, duplicates, and integer range. With no arguments, the program exits silently.
+2. **Read all instructions** from `stdin` line by line using `get_next_line`.
+3. **Store the instructions** in a linked list, preserving their original order.
+4. **Validate and execute the instructions** by traversing the stored list. Each instruction must match one of `sa`, `sb`, `ss`, `pa`, `pb`, `ra`, `rb`, `rr`, `rra`, `rrb`, or `rrr`. Invalid instructions print `Error` and trigger memory cleanup.
+5. **Check the final state:** print `OK` if `b` is empty and `a` is sorted in ascending order; otherwise, print `KO`.
+6. **Free allocated memory**, including both stacks and the instruction list.
 
-The checker uses its own silent versions of the operations (`*_bonus.c`), so executing a move never prints anything.
+The checker uses its own silent versions of the stack operations (`*_bonus.c`), so executing a move never prints anything.
 
 ### Error examples
 
