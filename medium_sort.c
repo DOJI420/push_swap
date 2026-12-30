@@ -50,6 +50,8 @@ static void	push_chunks(t_list **a, t_list **b, int size, t_bench *bench)
 		if ((*a)->rank < limit && (*a)->rank < size - 3)
 		{
 			pb(a, b, bench);
+			if ((*b)->rank < limit - (chunks / 2))
+				rb(b, bench);
 			pushed++;
 			if (pushed == limit)
 				limit = limit + chunks;
