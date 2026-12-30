@@ -12,11 +12,6 @@
 
 **A relentless 136-case adversarial parser, boundary, and memory-leak test runner for `push_swap`.**
 
-![Shell](https://shields.io)
-![Language](https://shields.io)
-![Valgrind](https://shields.io)
-![Tests](https://shields.io)
-
 </div>
 
 ---
