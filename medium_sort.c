@@ -95,7 +95,7 @@ void	medium_sort(t_list **a, t_list **b, t_bench *bench)
 		return ;
 	assign_ranks(*a);
 	push_chunks(a, b, size, bench);
-	if (ft_lstsize(*a) <= 3 && ft_lstsize(*a) > 0)
+	if (ft_lstsize(*a) > 0 && ft_lstsize(*a) <= 3)
 		sort_three(a, bench);
 	pull_back(a, b, size - ft_lstsize(*a), bench);
 }
