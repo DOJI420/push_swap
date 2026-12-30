@@ -33,7 +33,7 @@ int	main(int argc, char **argv)
 	ft_bzero(&bench, sizeof(t_bench));
 	var.start = 1;
 	var.benchmark = 0;
-	if (argc < 2 || (argc == 2 && argv[1][0] == '\0'))
+	if (argc < 2)
 		return (0);
 	var.strategy = pick_strategy(argv, &var.start, &var.benchmark);
 	check_start(var.start, argc);
