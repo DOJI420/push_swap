@@ -6,6 +6,10 @@ CC = cc
 
 CFLAGS = -Wall -Wextra -Werror
 
+HEADERS = push_swap.h libft.h
+
+BONUS_HEADERS = checker_bonus.h libft.h 
+
 SRC = ft_putchar_fd.c \
 		ft_lstdelone.c \
 		ft_strlen.c \
@@ -74,7 +78,10 @@ bonus: $(BONUS)
 $(BONUS): $(BONUS_OBJ)
 	$(CC) $(CFLAGS) $(BONUS_OBJ) -o $(BONUS)
 
-%.o: %.c
+%.o: %.c $(HEADERS)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+%.o: %.c $(BONUS_HEADERS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
