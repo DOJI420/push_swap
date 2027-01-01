@@ -29,7 +29,7 @@ static int	get_strategy(char *arg)
 
 void	flag_sort(t_list **a, t_list **b, int strategy, t_bench *bench)
 {
-	float	disorder;
+	double	disorder;
 
 	disorder = compute_disorder(*a);
 	if (disorder != 0.0)
