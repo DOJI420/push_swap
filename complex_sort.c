@@ -54,10 +54,10 @@ static void	empty_b(t_list **a, t_list **b, int next_div, t_bench *bench)
 
 static void	radix_pass(t_list **a, t_list **b, int divisor, t_bench *bench)
 {
-	int	size;
+	int	i;
 
-	size = ft_lstsize(*a);
-	if (size <= 5 && *b == NULL)
+	i = ft_lstsize(*a);
+	if (i <= 5 && *b == NULL)
 	{
 		while (ft_lstsize(*a) > 3)
 		{
@@ -70,13 +70,13 @@ static void	radix_pass(t_list **a, t_list **b, int divisor, t_bench *bench)
 			pa(a, b, bench);
 		return ;
 	}
-	while (size > 0)
+	while (i > 0)
 	{
 		if (((*a)->rank / divisor) % 2 == 0)
 			pb(a, b, bench);
 		else
 			ra(a, bench);
-		size--;
+		i--;
 	}
 }
 

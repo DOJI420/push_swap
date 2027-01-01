@@ -6,7 +6,7 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 19:34:29 by yibn-yah          #+#    #+#             */
-/*   Updated: 2026/12/29 20:57:50 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2027/01/01 01:09:52 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ void		rr_bonus(t_list **a, t_list **b);
 void		sa_bonus(t_list **a);
 void		sb_bonus(t_list **b);
 void		ss_bonus(t_list **a, t_list **b);
-
 void		check(t_list **a, t_list **b);
 
 #endif

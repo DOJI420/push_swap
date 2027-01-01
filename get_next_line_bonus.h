@@ -6,7 +6,7 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 08:43:22 by yibn-yah          #+#    #+#             */
-/*   Updated: 2026/12/20 14:17:40 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2027/01/01 01:02:38 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,12 @@
 
 # include <unistd.h>
 # include <stdlib.h>
+# include "libft.h"
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 67
 # endif
 
-size_t	ft_strlen(const char *str);
 char	*get_next_line(int fd);
 char	*ft_strchr(const char *str, int c);
 char	*ft_strjoin(const char *s1, const char *s2);

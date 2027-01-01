@@ -6,23 +6,11 @@
 /*   By: yibn-yah <yibn-yah@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 08:43:04 by yibn-yah          #+#    #+#             */
-/*   Updated: 2026/12/20 14:18:26 by yibn-yah         ###   ########.fr       */
+/*   Updated: 2027/01/01 01:01:59 by yibn-yah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
-
-size_t	ft_strlen(const char *str)
-{
-	size_t	len;
-
-	if (!str)
-		return (0);
-	len = 0;
-	while (str[len] != '\0')
-		len++;
-	return (len);
-}
 
 char	*ft_strjoin(const char *s1, const char *s2)
 {
